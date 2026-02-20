@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>AI Rapport Generator</title>
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#4e73df,#1cc88a);
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#224abe;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:80%;
+    margin:30px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#1cc88a;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#17a673;
+}
+
+#result{
+    white-space:pre-line;
+    background:#f8f9fc;
+    padding:15px;
+    border-radius:8px;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🤖 AI Rapport de Stage Generator</h1>
+<p>Créez votre rapport automatiquement</p>
+</header>
+
+<div class="container">
+<label>Nom:</label>
+<input type="text" id="nom">
+
+<label>Entreprise:</label>
+<input type="text" id="entreprise">
+
+<label>Durée du stage:</label>
+<input type="text" id="duree">
+
+<label>Mission principale:</label>
+<textarea id="mission"></textarea>
+
+<button onclick="generateRapport()">Générer le Rapport</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generateRapport(){
+let nom = document.getElementById("nom").value;
+let entreprise = document.getElementById("entreprise").value;
+let duree = document.getElementById("duree").value;
+let mission = document.getElementById("mission").value;
+
+let rapport =
+"RAPPORT DE STAGE\n\n"+
+"Nom : "+nom+"\n"+
+"Entreprise : "+entreprise+"\n"+
+"Durée : "+duree+"\n\n"+
+"Introduction:\n"+
+"J’ai effectué mon stage au sein de "+entreprise+
+" pendant une durée de "+duree+".\n\n"+
+"Mission principale:\n"+mission+"\n\n"+
+"Conclusion:\n"+
+"Ce stage m’a permis de développer mes compétences professionnelles et techniques.";
+
+document.getElementById("result").innerText = rapport;
+}
+</script>
+
+</body>
+</html>
